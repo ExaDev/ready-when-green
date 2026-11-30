@@ -1,3 +1,9 @@
+## [1.0.4](https://github.com/ExaDev/ready-when-green/compare/v1.0.3...v1.0.4) (2026-11-30)
+
+### Documentation
+
+- document the Actions policy pull_request_target needs ([ff8c418](https://github.com/ExaDev/ready-when-green/commit/ff8c418c3e95469e055b0b320f02f8529e7faa99))
+
 ## [1.0.3](https://github.com/ExaDev/ready-when-green/compare/v1.0.2...v1.0.3) (2026-10-29)
 
 ### Documentation
