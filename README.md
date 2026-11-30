@@ -53,6 +53,8 @@ on:
     types: [labeled, ready_for_review]
 ```
 
+By default GitHub blocks `pull_request_target` in public repositories, enforced from 2 December 2026 ([GitHub's guide](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target)). In a public repository, create an [Actions policy](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution) targeting the `merge-when-green` workflow file, with an event rule that allows `pull_request_target`. The rule is an allowlist, so name every other event the file uses too (`workflow_run` in the example above). Without the policy, the `ready_for_review` run is blocked, so a pull request this action marks ready is not merged by that event.
+
 Three things make the pair work:
 
 - **CI has to run on drafts.** The required check must report on a draft's head commit, so don't skip CI jobs with `if: github.event.pull_request.draft == false` or start CI only on `ready_for_review`; GitHub's default `pull_request` types already include drafts.
